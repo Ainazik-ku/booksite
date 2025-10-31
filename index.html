@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BookShop — Мир Книг</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="brand"><a href="index.html">Мир Книг</a></h1>
+      <nav class="nav">
+        <a href="#" onclick="showAllBooks(); return false;">Главная</a>
+        <a href="#" onclick="showAbout(); return false;">О сайте</a>
+        <a href="#" onclick="showContacts(); return false;">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h2>Лучшие книги для вдохновения</h2>
+      <p>Поиск, рейтинг и избранное — демонстрационный магазин книг.</p>
+    </section>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="Поиск по названию или автору…" />
+      <select id="genreFilter">
+        <option value="">Все жанры</option>
+        <option>Фантастика</option>
+        <option>Классика</option>
+        <option>Детектив</option>
+      </select>
+    </section>
+
+    <!-- список книг -->
+    <section id="books" class="books-grid"></section>
+
+    <!-- О сайте (скрыта по умолчанию) -->
+    <section id="about" class="card" style="display:none; margin-top:18px;">
+      <h2>О сайте</h2>
+      <p>«Мир Книг» — демонстрационный каталог для поиска, оценки и сохранения любимых книг прямо в браузере.</p>
+      <ul>
+        <li>Поиск по названию и автору</li>
+        <li>Категории и фильтрация</li>
+        <li>Оценки и избранное (localStorage)</li>
+        <li>Контактная форма (демо)</li>
+      </ul>
+      <p>Вернуться: <a href="#" onclick="showAllBooks(); return false;">← Главная</a></p>
+    </section>
+
+    <!-- Контакты (скрыта по умолчанию) -->
+    <section id="contacts" class="card" style="display:none; margin-top:18px;">
+      <h2>Контакты</h2>
+      <p>Электронная почта: <a href="mailto:info@mirknig.example">info@mirknig.example</a></p>
+      <p>Телефон: (+996)123456</p>
+
+      <h3>Отправить сообщение</h3>
+      <form id="contactForm">
+        <label>Имя<input id="c-name" required></label>
+        <label>Email<input id="c-email" type="email" required></label>
+        <label>Сообщение<textarea id="c-message" rows="5" required></textarea></label>
+        <button type="submit" class="btn">Отправить</button>
+        <div id="c-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <small>© 2025 Мир Книг — Демонстрация</small>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    // Показ/скрытие секций — простая логика, не трогает данные в js/app.js
+    function showAllBooks(){
+      const books = document.getElementById('books');
+      const about = document.getElementById('about');
+      const contacts = document.getElementById('contacts');
+      const controls = document.querySelector('.controls');
+      if (books) books.style.display = '';
+      if (about) about.style.display = 'none';
+      if (contacts) contacts.style.display = 'none';
+      if (controls) controls.style.display = '';
+    }
+
+    function showAbout(){
+      const books = document.getElementById('books');
+      const about = document.getElementById('about');
+      const contacts = document.getElementById('contacts');
+      const controls = document.querySelector('.controls');
+      if (books) books.style.display = 'none';
+      if (about) about.style.display = 'block';
+      if (contacts) contacts.style.display = 'none';
+      if (controls) controls.style.display = 'none';
+    }
+
+    function showContacts(){
+      const books = document.getElementById('books');
+      const about = document.getElementById('about');
+      const contacts = document.getElementById('contacts');
+      const controls = document.querySelector('.controls');
+      if (books) books.style.display = 'none';
+      if (about) about.style.display = 'none';
+      if (contacts) contacts.style.display = 'block';
+      if (controls) controls.style.display = 'none';
+    }
+
+    // Если пользователь открыл страницу с хэшем (#about / #contacts), показать соответствующий раздел
+    (function handleHash(){
+      if(location.hash === '#about') return showAbout();
+      if(location.hash === '#contacts') return showContacts();
+      showAllBooks();
+    })();
+  </script>
+</body>
+</html>
